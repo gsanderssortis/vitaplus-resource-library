@@ -1,0 +1,136 @@
+
+@extends('layouts.layout')
+
+@section('title')
+	My Profile
+@stop
+
+@section('content')
+	<p class="red-note">Fields with * are required.</p>
+    <form id="register_form" name="register_form" class="form-horizontal" role="form" method="POST" action="{{ url('/user/update') }}">
+	    {{ method_field('PATCH') }}
+        {{ csrf_field() }}
+
+        <div class="form-group{{ $errors->has('fname') ? ' has-error' : '' }}">
+	        <label for="fname" class="col col-sm-3 col-sm-offset-2 control-label">First Name <span class="required">*</span></label>
+
+	        <div class="col col-sm-4">
+                <input id="fname" type="text" class="form-control" name="fname" value="{{ old('fname',$existing['fname']) }}" required autofocus>
+
+                @if ($errors->has('fname'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('fname') }}</strong>
+                    </span>
+                @endif
+	        </div>
+        </div>
+        <div class="form-group{{ $errors->has('lname') ? ' has-error' : '' }}">
+            <label for="lname" class="col col-sm-3 col-sm-offset-2 control-label">Last Name <span class="required">*</span></label>
+
+	        <div class="col col-sm-4">
+                <input id="lname" type="text" class="form-control" name="lname" value="{{ old('lname',$existing['lname']) }}" required autofocus>
+
+                @if ($errors->has('lname'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('lname') }}</strong>
+                    </span>
+                @endif
+	        </div>
+        </div>
+        <div class="form-group{{ $errors->has('company') ? ' has-error' : '' }}">
+            <label for="company" class="col col-sm-3 col-sm-offset-2 control-label">Company/Farm <span class="required">*</span></label>
+
+	        <div class="col col-sm-4">
+                <input id="company" type="text" class="form-control" name="company" value="{{ old('company',$existing['company']) }}" required autofocus>
+
+                @if ($errors->has('company'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('company') }}</strong>
+                    </span>
+                @endif
+	        </div>
+        </div>
+
+        <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
+            <label for="email" class="col col-sm-3 col-sm-offset-2 control-label">E-Mail Address <span class="required">*</span></label>
+
+	        <div class="col col-sm-4">
+                <input id="email" type="email" class="form-control" name="email" value="{{ old('email',$existing['email']) }}" required>
+
+                @if ($errors->has('email'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('email') }}</strong>
+                    </span>
+                @endif
+	        </div>
+        </div>
+
+        <div class="form-group{{ $errors->has('email_confirmation') ? ' has-error' : '' }}">
+            <label for="email-email_confirmation" class="col col-sm-3 col-sm-offset-2 control-label">Confirm E-mail Address <span class="required">*</span></label>
+
+	        <div class="col col-sm-4">
+                <input id="email_confirm" type="email" class="form-control" name="email_confirmation" value="{{ old('email_confirmation',$existing['email']) }}" required>
+
+                @if ($errors->has('email_confirmation'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('email_confirmation') }}</strong>
+                    </span>
+                @endif
+	        </div>
+        </div>
+
+		<hr>
+
+        <div class="form-group{{ $errors->has('current_password') ? ' has-error' : '' }}">
+            <label for="current_password" class="col col-sm-3 col-sm-offset-2 control-label">Current Password <span class="required">*</span></label>
+
+	        <div class="col col-sm-4">
+                <input id="current_password" type="password" class="form-control" name="current_password" required>
+                @if(!Session::has('message') || $errors->any())
+					<p class="red-note">Current password is needed to make any changes to your profile.</p>
+				@endif
+                @if ($errors->has('current_password'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('current_password') }}</strong>
+                    </span>
+                @endif
+	        </div>
+        </div>
+        <div class="form-group{{ $errors->has('password') ? ' has-error' : '' }}">
+            <label for="password" class="col col-sm-3 col-sm-offset-2 control-label">New Password</label>
+
+	        <div class="col col-sm-4">
+                <input id="password" type="password" class="form-control" name="password">
+
+                @if ($errors->has('password'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('password') }}</strong>
+                    </span>
+                @endif
+	        </div>
+        </div>
+
+        <div class="form-group{{ $errors->has('password_confirmation') ? ' has-error' : '' }}">
+            <label for="password-confirm" class="col col-sm-3 col-sm-offset-2 control-label">Confirm Password</label>
+
+	        <div class="col col-sm-4">
+                <input id="password_confirm" type="password" class="form-control" name="password_confirmation">
+
+                @if ($errors->has('password_confirmation'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('password_confirmation') }}</strong>
+                    </span>
+                @endif
+	        </div>
+        </div>
+        
+		<p>&nbsp;</p>
+        <div class="form-group">
+            <div class="col col-sm-7 col-sm-offset-2 rteright">
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </form>
+@stop
