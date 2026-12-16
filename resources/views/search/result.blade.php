@@ -13,11 +13,11 @@
 				<div class="col col-sm-2 col-sm-height col-full-height col-middle">JUMP TO:</div>
 				<div class="col col-sm-10 col-sm-height col-full-height col-middle">
 					<div class="row button-row">
-						<div class="col col-sm-6 rtecenter">
+						<div class="col col-sm-4 rtecenter">
 							<a href="#documents" class="jump-link btn btn-jump btn-block"><span class="hidden-sm">Resource</span> Library Documents</a>
 							<strong>{{ $resultset->documents->found }}</strong> results found
 						</div>
-						<div class="col col-sm-6 rtecenter">
+						<div class="col col-sm-4 rtecenter">
 							<a href="#education" class="jump-link btn btn-jump btn-block">Webinars &amp; Training</a>
 							<strong>{{ $resultset->education->count() }}</strong> results found
 						</div>
