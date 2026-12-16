@@ -136,7 +136,7 @@
 		<div class="clearfix row-spacing">
 			<h2 class="article-title"><a href="{{$page->link}}" target="_blank">{{$page->title}}</a></h2>
 			<p class="black-note">Posted on {{date("F j, Y",$page->created)}}</p>
-			@if(!is_null($page->image))<img src="{{$page->image}}" class="img-responsive" style="width:100px;height:auto;float:left;margin-right:20px;">@endif
+			@if(!empty($page->image))<img src="{{$page->image}}" class="img-responsive" style="width:100px;height:auto;float:left;margin-right:20px;">@endif
 			<p>
 			@if(!empty($page->summary))
 				{!!$page->summary!!}
