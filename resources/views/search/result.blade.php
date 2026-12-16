@@ -21,10 +21,6 @@
 							<a href="#education" class="jump-link btn btn-jump btn-block">Webinars &amp; Training</a>
 							<strong>{{ $resultset->education->count() }}</strong> results found
 						</div>
-						<div class="col col-sm-4 rtecenter">
-							<a href="#website" class="jump-link btn btn-jump btn-block">Public Vita Plus E-News</a>
-							<strong>{{ $resultset->website->count }}</strong> results found
-						</div>
 					</div>
 				</div>
 			</div>
@@ -125,28 +121,6 @@
 				@endif
 			</div></div>
 		</div>
-	@endforeach
-
-	<p style="margin-top:15px;"><a href="#top" class="jump-link"><i class="fa fa-chevron-circle-up"></i> Back to Top</a></p>
-	
-	{{-- show website results --}}
-	<h2 class="search-result" id="website">Public Vita Plus E-News</h2>
-	<p><strong>{{ $resultset->website->count }}</strong> results found</p>
-	@foreach($resultset->website->data as $page)
-		<div class="clearfix row-spacing">
-			<h2 class="article-title"><a href="{{$page->link}}" target="_blank">{{$page->title}}</a></h2>
-			<p class="black-note">Posted on {{date("F j, Y",$page->created)}}</p>
-			@if(!empty($page->image))<img src="{{$page->image}}" class="img-responsive" style="width:100px;height:auto;float:left;margin-right:20px;">@endif
-			<p>
-			@if(!empty($page->summary))
-				{!!$page->summary!!}
-			@else
-				{!!$page->body!!}
-			@endif
-			</p>
-			<p><a href="{{$page->link}}" target="_blank">Read More</a></p>
-		</div>
-		<p>&nbsp;</p>
 	@endforeach
 
 	<p style="margin-top:15px;"><a href="#top" class="jump-link"><i class="fa fa-chevron-circle-up"></i> Back to Top</a></p>

@@ -40,8 +40,7 @@ class SolariumController extends Controller
     public function search(Request $request) {
             $resultset = (object)[
 		    'documents'=>$this->solarium->searchSolr($request),
-		    'education'=>$this->solarium->searchEducation($request),
-		    'website'=>$this->solarium->searchWebsite($request)
+		    'education'=>$this->solarium->searchEducation($request)
 	    ];
  	   // dd($resultset);
 	    
