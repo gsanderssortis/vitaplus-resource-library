@@ -127,6 +127,7 @@ Route::get('missing-files','AdminController@missingFiles')->middleware('admin');
 //Route::get('test-search','SolariumController@testsearch')->name('search');
 
 Route::get('search','SolariumController@search')->name('search');
+Route::get('search-preview','SearchPreviewController@search')->middleware('admin'); // TEMPORARY preview, remove after review
 
 Route::get('index-all-files','SolariumController@indexAll');
 Route::get('index-file/{document}','SolariumController@indexOne');
